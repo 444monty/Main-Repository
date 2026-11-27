@@ -1,89 +1,95 @@
 ---
 layout: cv
-title: Isaac Newtons's CV
+title: Rashid Montecillo Resume
 ---
-# Isaac Newton
-Physicist, Mathematician, Cambridge professor.
 
-<div id="webaddress">
-<a href="isaac@applesdofall.org">isaac@applesdofall.org</a>
-| <a href="http://en.wikipedia.org/wiki/Isaac_Newton">My wikipedia page</a>
-</div>
+# Rashid Montecillo
 
+Business Analytics Student
 
-## Currently
+Apple Valley, Minnesota
 
-Standing on the shoulders of giants
+[GitHub](https://github.com/444monty)
 
-### Specialized in
+## Professional Summary
 
-Laws of motion, gravitation, minting coins, disliking [Robert Hooke](http://en.wikipedia.org/wiki/Robert_Hooke)
-
-
-### Research interests
-
-Cooling, power series, optics, alchemy, planetary motions, apples.
-
+Business Analytics student with experience in sales, customer service, inventory management, and retail operations. Skilled in data analysis, database management, and data visualization. Bilingual in English and Spanish.
 
 ## Education
 
-`1654-1660`
-__The King's School, Grantham.__
+`Expected April 2027`
 
-`June 1661 - now`
-__Trinity College, Cambridge__
+__Brigham Young University–Idaho__, Rexburg, Idaho
 
-- Sizar
+- Bachelor of Science in Business Analytics
 
-`1667 - death`
-__Trinity College, Cambridge__
+`December 2024`
 
-- Fellow
+__Brigham Young University–Idaho__, Rexburg, Idaho
 
+- Associate of Applied Science in Professional Studies
 
+`July 2025`
 
-## Awards
+__Brigham Young University–Idaho__, Rexburg, Idaho
 
-`2012`
-President, *Royal Society*, London, UK
+- Certificate in Business Analysis
+- Certificate in Business and Leadership Skills
 
-Associate, *French Academy of Science*, Paris, France
+## Technical Skills
 
+- Microsoft Excel
+- SQL and MySQL
+- Power BI
+- Python
+- R
+- Git and GitHub
+- Data Visualization
+- Data Wrangling
+- Microsoft Office
 
+## Professional Experience
 
-## Publications
+`April 2023 - September 2023`
 
-<!-- A list is also available [online](http://scholar.google.co.uk/citations?user=LTOTl0YAAAAJ) -->
+__HAWX Pest Control__, Riverside, California
 
-### Journals
+__Sales Representative__
 
-`1669`
-Newton Sir I, De analysi per æquationes numero terminorum infinitas. 
+- Generated new residential customers through door-to-door sales.
+- Averaged approximately three sales per day.
+- Explained service options and addressed customer concerns.
+- Scheduled appointments and maintained accurate customer information.
 
-`1669`
-Lectiones opticæ.
+`June 2022 - December 2022`
 
-etc. etc. etc.
+__Under Armour__, Bloomington, Minnesota
 
-### Patents
+__Sales Associate__
 
-`2012`
-Infinitesimal calculus for solutions to physics problems, [SMBC](http://www.techdirt.com/articles/20121011/09312820678/if-patents-had-been-around-time-newton.shtml) patent 001
+- Assisted customers with product selection and purchases.
+- Supported daily retail operations and merchandising.
+- Maintained organized product displays and inventory.
 
+`October 2020 - April 2021`
 
-## Occupation
+__Walmart__, Lakeville, Minnesota
 
-`1600`
-__Royal Mint__, London
+__Fresh Cap Associate__
 
-- Warden
-- Minted coins
+- Managed inventory and stocked merchandise.
+- Used Zebra handheld devices to support inventory operations.
+- Maintained product freshness and organization.
 
-`1600`
-__Lucasian professor of Mathematics__, Cambridge University
+## Languages
 
+- English
+- Spanish
 
+## Professional Interests
 
-<!-- ### Footer
-
-Last updated: May 2013 -->
+- Business Analytics
+- Data Science
+- Database Management
+- Data Visualization
+- Software and Game Development
