@@ -19,11 +19,11 @@ execute:
 
 ## Introduction
 
-When I worked in door-to-door pest control sales, I wondered whether fewer people were doing this kind of work. The answer depends on who gets counted. A pest control representative and a merchandise salesperson can both knock on doors while working in different industries.
+When I worked in door - to - door pest control sales, I wondered whether fewer people were doing this kind of work. The answer depends on who gets counted. A pest control representative and a merchandise salesperson can both knock on doors while working in different industries.
 
-I examined two national measures. The first tracks jobs and real output at retailers classified as Other Direct Selling Establishments. The second counts full-time wage and salary workers in a group that includes door-to-door salespeople, news vendors, and street vendors.
+I examined two national measures. The first tracks jobs and real output at retailers classified as Other Direct Selling Establishments. The second counts full-time wage and salary workers in a group that includes door - to - door salespeople, news vendors, and street vendors.
 
-**The main finding** is that employment and output moved in opposite directions between 2017 and 2025. Retail employment fell 45.5% while inflation-adjusted output rose 35.5%. The occupational data tell a different story, including an unusual jump in 2025.
+**The main finding** is that employment and output moved in opposite directions between 2017 and 2025. Retail employment fell 45.5% while inflation - adjusted output rose 35.5%. The occupational data tell a different story, including an unusual jump in 2025.
 
 ## Research Questions
 
@@ -159,19 +159,19 @@ If I were evaluating another door-to-door sales job, I would ask how often leads
 
 The retail data cover Other Direct Selling Establishments under NAICS 454390. This category primarily covers merchandise sales. Companies selling pest control or roofing services door to door may fall under other industries.
 
-The occupational estimates exclude part-time and self-employed workers. Neither dataset isolates door-to-door pest control sales. National annual figures also hide regional differences and seasonal patterns.
+The occupational estimates exclude part - time and self - employed workers. Neither dataset isolates door - to - door pest control sales. National annual figures also hide regional differences and seasonal patterns.
 
 ## Conclusion
 
-Direct-selling retail employment fell 71.3% from 1987 to 2025. Yet real output rose between 2017 and 2025. A business looking only at employment would have missed that increase in production.
+Direct - selling retail employment fell 71.3% from 1987 to 2025. Yet real output rose between 2017 and 2025. A business looking only at employment would have missed that increase in production.
 
-Did more people go door to door in 2025? The combined occupational estimate cannot answer that question. To learn more about the work I did in pest control, I would next compare hiring and customer retention at companies that use door-to-door sales.
+Did more people go door to door in 2025? The combined occupational estimate cannot answer that question. To learn more about the work I did in pest control, I would next compare hiring and customer retention at companies that use door - to - door sales.
 
 ## Feedback and Revisions
 
 I presented my analysis to my girlfriend, Jess, to receive feedback from someone without a technical background in data analytics.
 
-One of the things she mentioned was that the employment index was initially confusing because she was unsure what a value of 100 represented. She also questioned whether the 98,000 workers reported in 2025 represented only door-to-door salespeople or included other occupations.
+One of the things she mentioned was that the employment index was initially confusing because she was unsure what a value of 100 represented. She also questioned whether the 98,000 workers reported in 2025 represented only door - to - door salespeople or included other occupations.
 
 Based on her feedback, I added an example explaining how to interpret the employment index and clarified which occupations were included in the 2025 estimate. I also added percentage labels to the decade chart to make comparisons easier and included a practical example of how a pest control company could use these findings when making hiring decisions.
 
