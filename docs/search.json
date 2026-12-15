@@ -370,5 +370,96 @@
       "Story Telling",
       "Project 3"
     ]
+  },
+  {
+    "objectID": "Semester Project/semester_project.html",
+    "href": "Semester Project/semester_project.html",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "",
+    "text": "When I worked in door-to-door pest control sales, I wondered whether fewer people were doing this kind of work. The answer depends on who gets counted. A pest control representative and a merchandise salesperson can both knock on doors while working in different industries.\nI examined two national measures. The first tracks jobs and real output at retailers classified as Other Direct Selling Establishments. The second counts full-time wage and salary workers in a group that includes door-to-door salespeople, news vendors, and street vendors.\nThe main finding is that employment and output moved in opposite directions between 2017 and 2025. Retail employment fell 45.5% while inflation-adjusted output rose 35.5%. The occupational data tell a different story, including an unusual jump in 2025."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#introduction",
+    "href": "Semester Project/semester_project.html#introduction",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "",
+    "text": "When I worked in door-to-door pest control sales, I wondered whether fewer people were doing this kind of work. The answer depends on who gets counted. A pest control representative and a merchandise salesperson can both knock on doors while working in different industries.\nI examined two national measures. The first tracks jobs and real output at retailers classified as Other Direct Selling Establishments. The second counts full-time wage and salary workers in a group that includes door-to-door salespeople, news vendors, and street vendors.\nThe main finding is that employment and output moved in opposite directions between 2017 and 2025. Retail employment fell 45.5% while inflation-adjusted output rose 35.5%. The occupational data tell a different story, including an unusual jump in 2025."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#research-questions",
+    "href": "Semester Project/semester_project.html#research-questions",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nHow has direct-selling retail employment changed since 1987?\nWhich decades had the highest and lowest average annual employment growth rates?\nHow did real output change relative to employment?\nWhat trends appear in door-to-door sales and related occupations?"
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#data-sources-and-preparation",
+    "href": "Semester Project/semester_project.html#data-sources-and-preparation",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Data Sources and Preparation",
+    "text": "Data Sources and Preparation\nI downloaded three annual U.S. Bureau of Labor Statistics (BLS) series through Federal Reserve Economic Data (FRED). I kept observations through 2025, removed missing values, and sorted each series by year.\n\n\nShow R code\nlibrary(tidyverse)\n\nemployment_raw &lt;- read_csv(\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPUHN454390W010000000\", show_col_types = FALSE, na = c(\"\", \"NA\", \".\"))\n\noutput_raw &lt;- read_csv(\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=IPUHN454390T010000000\", show_col_types = FALSE, na = c(\"\", \"NA\", \".\"))\n\noccupation_raw &lt;- read_csv(\"https://fred.stlouisfed.org/graph/fredgraph.csv?id=LEU0254498600A\", show_col_types = FALSE, na = c(\"\", \"NA\", \".\"))\n\nemployment &lt;- employment_raw %&gt;% select(date = 1, employment = 2) %&gt;% mutate(year = as.integer(substr(date, 1, 4))) %&gt;% select(year, employment) %&gt;% filter(!is.na(employment), year &lt;= 2025) %&gt;% arrange(year)\n\noutput &lt;- output_raw %&gt;% select(date = 1, output = 2) %&gt;% mutate(year = as.integer(substr(date, 1, 4))) %&gt;% select(year, output) %&gt;% filter(!is.na(output), year &lt;= 2025) %&gt;% arrange(year)\n\noccupation &lt;- occupation_raw %&gt;% select(date = 1, workers = 2) %&gt;% mutate(year = as.integer(substr(date, 1, 4))) %&gt;% select(year, workers) %&gt;% filter(!is.na(workers), year &lt;= 2025) %&gt;% arrange(year)\n\nindustry &lt;- employment %&gt;% left_join(output, by = \"year\")\n\nchart_theme &lt;- theme_minimal(base_size = 12) + theme(plot.title = element_text(face = \"bold\"), panel.grid.minor = element_blank(), legend.position = \"bottom\", plot.caption = element_text(color = \"gray35\"))\n\n\nI joined employment and output by year because they cover the same retail industry. I kept the occupational estimates separate because they cover a different population and use different units."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#historical-employment-trends",
+    "href": "Semester Project/semester_project.html#historical-employment-trends",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Historical Employment Trends",
+    "text": "Historical Employment Trends\nThe dashed line marks employment in 2017, which has an index of 100. An index of 80 means 20% fewer jobs than in 2017. A person working at two separate establishments can count toward both establishments’ employment totals.\n\n\nShow R code\nggplot(employment, aes(x = year, y = employment)) +\n  geom_hline(yintercept = 100, linetype = \"dashed\", color = \"gray50\") +\n  geom_line(color = \"#245B78\", linewidth = 1.1) +\n  geom_point(color = \"#245B78\", size = 1.6) +\n  scale_x_continuous(breaks = seq(1990, 2025, 5)) +\n  labs(title = \"Direct-selling retail employment fell 71.3%\",\n       subtitle = \"United States, 1987–2025\",\n       x = \"Year\", y = \"Employment index (2017 = 100)\",\n       caption = \"Source: BLS via FRED\") +\n  chart_theme\n\n\n\n\n\n\n\n\n\nThe employment index fell from 190.1 in 1987 to 54.5 in 2025. Employment rose 12.8% from 2024 to 2025, but even after that rebound, the industry had only about half as many jobs as it did in 2017."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#employment-growth-by-decade",
+    "href": "Semester Project/semester_project.html#employment-growth-by-decade",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Employment Growth by Decade",
+    "text": "Employment Growth by Decade\nI calculated each year’s percentage change from the previous year and averaged those changes by decade. The change from 2019 to 2020 counts toward the 2020s.\n\n\nShow R code\nemployment_growth &lt;- employment %&gt;% mutate(growth = (employment / lag(employment) - 1) * 100, decade = floor(year / 10) * 10) %&gt;% filter(!is.na(growth))\n\ndecade_growth &lt;- employment_growth %&gt;% group_by(decade) %&gt;% summarize(average_growth = mean(growth))\n\nggplot(decade_growth, aes(x = paste0(decade, \"s\"), y = average_growth)) +\n  geom_col(fill = \"#245B78\", width = 0.65) +\n  geom_hline(yintercept = 0, color = \"gray40\") +\n  geom_text(aes(label = sprintf(\"%.1f%%\", average_growth), vjust = if_else(average_growth &lt; 0, 1.4, -0.5)), size = 3.6) +\n  scale_y_continuous(expand = expansion(mult = c(0.13, 0.13))) +\n  labs(title = \"Employment fell fastest in 2020–2025\",\n       subtitle = \"Average annual change in direct-selling retail employment\",\n       x = \"Decade\", y = \"Average annual change (%)\",\n       caption = \"Partial decades cover 1988–1989 and 2020–2025. Source: BLS via FRED\") +\n  chart_theme\n\n\n\n\n\n\n\n\n\nThe 1990s had the highest average annual growth rate at just 0.1%. Employment rose and fell, but those changes largely offset each other. Annual changes averaged −3.1% in both the 2000s and the 2010s. The steepest average decline occurred in 2020–2025 at −6.0% per year.\nThe averages hide some large swings. Employment rose 26.1% in 2003 and fell 27.7% in 2022, the largest annual increase and decrease in the series.\nThe 1980s include only two changes because the data start in 1987. The 2020s include six. That gives the sharp drop in 2022 more influence on the average than it would have in a full decade."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#employment-and-economic-output",
+    "href": "Semester Project/semester_project.html#employment-and-economic-output",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Employment and Economic Output",
+    "text": "Employment and Economic Output\nReal output measures production adjusted for price changes. Both indexes equal 100 in 2017, so the lines show how each measure changed relative to its own 2017 level.\n\n\nShow R code\nindustry_long &lt;- industry %&gt;% select(year, Employment = employment, `Real Output` = output) %&gt;% pivot_longer(cols = -year, names_to = \"measure\", values_to = \"index\") %&gt;% filter(!is.na(index))\n\nggplot(industry_long, aes(x = year, y = index, color = measure)) +\n  geom_hline(yintercept = 100, linetype = \"dashed\", color = \"gray50\") +\n  geom_line(linewidth = 1.1) +\n  scale_color_manual(values = c(\"Employment\" = \"#245B78\", \"Real Output\" = \"#B85C28\")) +\n  scale_x_continuous(breaks = seq(1990, 2025, 5)) +\n  labs(title = \"Output rose as employment fell after 2017\",\n       subtitle = \"U.S. direct-selling retail establishments\",\n       x = \"Year\", y = \"Index (2017 = 100)\", color = NULL,\n       caption = \"Source: BLS via FRED\") +\n  chart_theme\n\n\n\n\n\n\n\n\n\nBy 2025, the employment index had fallen to 54.5 while the real output index had risen to 135.5. Compared with 2017, the industry produced 35.5% more real output with 45.5% fewer jobs.\nChanges in technology, hours worked, or business operations could help explain the difference. These data cannot show which factors drove the change."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#door-to-door-occupational-trends",
+    "href": "Semester Project/semester_project.html#door-to-door-occupational-trends",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Door-to-Door Occupational Trends",
+    "text": "Door-to-Door Occupational Trends\nThis chart counts full-time wage and salary workers in thousands. A value of 24 represents an estimated 24,000 workers.\n\n\nShow R code\nggplot(occupation, aes(x = year, y = workers)) +\n  geom_line(data = occupation %&gt;% filter(year &lt;= 2024), color = \"#245B78\", linewidth = 1.1) +\n  geom_line(data = occupation %&gt;% filter(year &gt;= 2024), color = \"#B85C28\", linewidth = 1.1, linetype = \"dashed\") +\n  geom_point(color = \"#245B78\", size = 1.7) +\n  geom_point(data = occupation %&gt;% filter(year == 2025), color = \"#B85C28\", size = 3) +\n  scale_x_continuous(breaks = seq(2000, 2025, 5)) +\n  labs(title = \"The 2025 worker estimate stands out\",\n       subtitle = \"Door-to-door sales workers, news and street vendors, and related workers\",\n       x = \"Year\", y = \"Workers (thousands)\",\n       caption = \"The 2025 estimate covers 11 months. Source: BLS via FRED\") +\n  chart_theme\n\n\n\n\n\n\n\n\n\nThe estimate fluctuated from 52,000 workers in 2000 to 24,000 in 2024. It then jumped to 98,000 in 2025, a 308.3% increase. That figure includes news and street vendors, so we cannot tell how much of the increase came from door-to-door salespeople.\nThe dashed orange line flags a difference in survey coverage. The BLS did not collect October 2025 data during the federal government shutdown. The annual estimate covers 11 months, which limits comparisons with earlier years. Survey estimates can also vary depending on which households are sampled. The cause of the jump remains unclear."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#business-implications",
+    "href": "Semester Project/semester_project.html#business-implications",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Business Implications",
+    "text": "Business Implications\nA pest control company deciding whether to hire more sales representatives could look at how many customers each representative signs up, how many renew their contracts, and how much revenue those customers generate. Comparing that revenue with the costs of acquiring and serving those customers would help the company decide whether to expand its team.\nIf I were evaluating another door-to-door sales job, I would ask how often leads turn into paying customers and how cancellations affect commissions. Those answers would tell me more about my likely earnings than the national employment trend alone."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#limitations",
+    "href": "Semester Project/semester_project.html#limitations",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Limitations",
+    "text": "Limitations\nThe retail data cover Other Direct Selling Establishments under NAICS 454390. This category primarily covers merchandise sales. Companies selling pest control or roofing services door to door may fall under other industries.\nThe occupational estimates exclude part-time and self-employed workers. Neither dataset isolates door-to-door pest control sales. National annual figures also hide regional differences and seasonal patterns."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#conclusion",
+    "href": "Semester Project/semester_project.html#conclusion",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Conclusion",
+    "text": "Conclusion\nDirect-selling retail employment fell 71.3% from 1987 to 2025. Yet real output rose between 2017 and 2025. A business looking only at employment would have missed that increase in production.\nDid more people go door to door in 2025? The combined occupational estimate cannot answer that question. To learn more about the work I did in pest control, I would next compare hiring and customer retention at companies that use door-to-door sales."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#feedback-and-revisions",
+    "href": "Semester Project/semester_project.html#feedback-and-revisions",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "Feedback and Revisions",
+    "text": "Feedback and Revisions\nI presented my analysis to my girlfriend, Jess, to receive feedback from someone without a technical background in data analytics.\nOne of the things she mentioned was that the employment index was initially confusing because she was unsure what a value of 100 represented. She also questioned whether the 98,000 workers reported in 2025 represented only door-to-door salespeople or included other occupations.\nBased on her feedback, I added an example explaining how to interpret the employment index and clarified which occupations were included in the 2025 estimate. I also added percentage labels to the decade chart to make comparisons easier and included a practical example of how a pest control company could use these findings when making hiring decisions."
+  },
+  {
+    "objectID": "Semester Project/semester_project.html#references",
+    "href": "Semester Project/semester_project.html#references",
+    "title": "Semester Project: The Changing Landscape of Door-to-Door Sales",
+    "section": "References",
+    "text": "References\n\nU.S. Bureau of Labor Statistics. Employment for Retail Trade: Other Direct Selling Establishments. Federal Reserve Economic Data (FRED).\nU.S. Bureau of Labor Statistics. Real Sectoral Output for Retail Trade: Other Direct Selling Establishments. Federal Reserve Economic Data (FRED).\nU.S. Bureau of Labor Statistics. Full-Time Wage and Salary Workers: Door-to-Door Sales Workers, News and Street Vendors, and Related Workers. Federal Reserve Economic Data (FRED).\nU.S. Census Bureau. NAICS 454390: Other Direct Selling Establishments.\nU.S. Bureau of Labor Statistics. Median Weekly Earnings of Full-Time Wage and Salary Workers by Detailed Occupation and Sex."
   }
 ]
